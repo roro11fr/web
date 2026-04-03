@@ -214,8 +214,7 @@ export default function Home() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {cakes.map((cake, i) => (
             <div key={cake.src}
-              className={`group reveal ${i % 3 === 0 ? 'reveal-delay-1' : i % 3 === 1 ? 'reveal-delay-2' : 'reveal-delay-3'}
-                hover:-translate-y-3 transition-transform duration-500 ease-out`}>
+              className="group hover:-translate-y-3 transition-transform duration-500 ease-out">
               <GlowCard
                 customSize
                 glowColor="red"
@@ -277,7 +276,7 @@ export default function Home() {
                   border border-white/20 flex items-center justify-center mx-auto mb-7 text-2xl
                   shadow-[0_4px_20px_rgba(0,0,0,0.12)]
                   group-hover:scale-110 group-hover:shadow-[0_6px_28px_rgba(0,0,0,0.2)]
-                  transition-all duration-400 ease-out`}>
+                  transition-all duration-[400ms] ease-out`}>
                   {f.icon}
                 </div>
                 <h3 className="font-display text-xl font-semibold text-white mb-3 group-hover:text-[#E8C98A] transition-colors duration-300">{f.title}</h3>
