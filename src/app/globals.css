@@ -117,14 +117,73 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* ── Brand palette ── */
+:root {
+  --cream:       #FDF6F0;
+  --rose:        #F2C4CE;
+  --rose-mid:    #E8A4B0;
+  --rose-deep:   #C9758A;
+  --berry:       #8B2252;
+  --gold:        #C9913D;
+  --gold-light:  #E8C98A;
+  --text-dark:   #3A2030;
+  --text-mid:    #6B4C5E;
+  --text-light:  #A88898;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[#FDF6F0] text-[#3A2030];
+    font-family: var(--font-body, sans-serif);
   }
   html {
-    @apply font-sans;
+    scroll-behavior: smooth;
   }
+}
+
+/* Font utility classes */
+@layer utilities {
+  .font-display { font-family: var(--font-display, Georgia, serif); }
+  .font-script  { font-family: var(--font-script, cursive); }
+  .font-body    { font-family: var(--font-body, sans-serif); }
+}
+
+/* Brand keyframes */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.75s cubic-bezier(0.2, 0, 0, 1), transform 0.75s cubic-bezier(0.2, 0, 0, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.12s; }
+.reveal-delay-2 { transition-delay: 0.24s; }
+.reveal-delay-3 { transition-delay: 0.36s; }
+.reveal-delay-4 { transition-delay: 0.48s; }
+.reveal-delay-5 { transition-delay: 0.60s; }
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #E8A4B0 30%, #E8A4B0 70%, transparent);
+  opacity: 0.35;
 }
